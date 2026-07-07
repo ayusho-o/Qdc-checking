@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Jobs App",
+    "slug": "react-jobpage",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.aradhybhardwaj.reactjobpage"
+    },
+    "web": {},
+    "extra": {
+      "eas": {
+        "projectId": "2dd1a657-29ca-442e-bc72-4251b1543fff"
+      }
+    },
+    "owner": "aradhybhardwajs-team",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/2dd1a657-29ca-442e-bc72-4251b1543fff"
+    }
+  }
+}

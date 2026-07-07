@@ -1,0 +1,187 @@
+/* ─── Global Web Enhancements for Atlas Jobs ─── */
+
+/* Reset & base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #F6F7F9;
+  overflow-x: hidden;
+}
+
+/* Smooth transitions on all interactive elements */
+[role="button"],
+button,
+a {
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.15s ease,
+              background-color 0.2s ease;
+}
+
+[role="button"]:hover,
+button:hover {
+  transform: translateY(-1px);
+}
+
+[role="button"]:active,
+button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Card hover elevation */
+[data-testid="card"],
+div[style*="borderRadius: 16"] {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+div[style*="borderRadius: 16"]:hover {
+  box-shadow: 0 8px 28px rgba(16, 24, 40, 0.12), 0 2px 8px rgba(16, 24, 40, 0.06) !important;
+  transform: translateY(-2px);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f2f4f7;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d0d5dd;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #98a2b3;
+}
+
+/* Input focus states */
+input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(242, 19, 93, 0.12);
+  border-color: #f2135d !important;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(242, 19, 93, 0.15);
+  color: inherit;
+}
+
+/* Responsive container query utilities */
+@media (max-width: 639px) {
+  /* Phone */
+  body {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  /* Tablet */
+  body {
+    font-size: 15.5px;
+  }
+}
+
+@media (min-width: 960px) {
+  /* Desktop */
+  body {
+    font-size: 16px;
+  }
+}
+
+/* Animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* Apply fade-in to major sections */
+#root > div > div > div > div {
+  animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Pink button glow on hover */
+div[style*="backgroundColor: rgb(242, 19, 93)"]:hover,
+div[style*="background-color: #f2135d"]:hover {
+  box-shadow: 0 6px 20px rgba(242, 19, 93, 0.35) !important;
+  transform: translateY(-1px);
+}
+
+/* Gradient hero depth */
+div[style*="borderRadius: 24"] {
+  transition: box-shadow 0.3s ease !important;
+}
+
+/* Job row hover highlight */
+div[style*="paddingVertical: 16"]:hover,
+div[style*="padding-top: 16px"]:hover {
+  background-color: rgba(242, 19, 93, 0.02);
+  border-radius: 12px;
+}
+
+/* Startup card hover pop */
+div[style*="minHeight: 265"]:hover,
+div[style*="min-height: 265"]:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(16, 24, 40, 0.14) !important;
+}
+
+/* Badge subtle hover */
+div[style*="borderRadius: 8"][style*="paddingHorizontal: 10"]:hover {
+  background-color: #eaecf0;
+}
+
+/* Smooth image/svg transitions */
+svg {
+  transition: transform 0.2s ease;
+}
+
+[role="button"]:hover svg {
+  transform: scale(1.05);
+}
+
+/* Text selection improvement */
+p, span, div {
+  word-break: break-word;
+}
+
+/* Focus-visible for accessibility */
+[role="button"]:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #f2135d;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
